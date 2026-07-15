@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "antiruido:block/anti_noise_block" }
+  }
+}

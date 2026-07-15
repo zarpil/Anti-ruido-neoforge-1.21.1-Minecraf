@@ -1,0 +1,11 @@
+{
+  "block.antiruido.anti_noise_block": "Bloque Antiruido",
+  "gui.antiruido.muffled_sounds": "Silenciados",
+  "gui.antiruido.recent_sounds": "Recientes",
+  "gui.antiruido.all_sounds": "Todos los sonidos",
+  "gui.antiruido.add": "Silenciar",
+  "gui.antiruido.click_to_remove": "(click para quitar)",
+  "gui.antiruido.click_to_add": "(click para añadir)",
+  "gui.antiruido.sounds": "sonidos",
+  "gui.antiruido.search": "Buscar..."
+}
