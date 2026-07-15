@@ -29,6 +29,11 @@ public class SoundInterceptor {
 
         String soundId = sound.getLocation().toString();
         
+        // Excluimos música y sonidos de interfaz
+        if (soundId.startsWith("minecraft:music") || soundId.startsWith("minecraft:ui")) {
+            return;
+        }
+        
         // Historial de sonidos escuchados recientemente (evitamos vibración en la GUI reordenando solo si no está entre los primeros 8)
         int index = RECENT_SOUNDS.indexOf(soundId);
         if (index == -1) {

@@ -70,7 +70,11 @@ public class AntiNoiseScreen extends AbstractContainerScreen<AntiNoiseMenu> {
         // Construimos la lista completa de sonidos registrados del registro global
         if (this.allRegistrySounds.isEmpty()) {
             for (var rl : net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.keySet()) {
-                this.allRegistrySounds.add(rl.toString());
+                String soundId = rl.toString();
+                if (soundId.startsWith("minecraft:music") || soundId.startsWith("minecraft:ui")) {
+                    continue;
+                }
+                this.allRegistrySounds.add(soundId);
             }
             this.allRegistrySounds.sort(String::compareTo);
 
