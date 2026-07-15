@@ -29,11 +29,12 @@ public class SoundInterceptor {
 
         String soundId = sound.getLocation().toString();
         
-        // Historial de sonidos escuchados recientemente (evitamos duplicados y los movemos arriba)
-        RECENT_SOUNDS.remove(soundId);
-        RECENT_SOUNDS.add(0, soundId);
-        if (RECENT_SOUNDS.size() > 50) {
-            RECENT_SOUNDS.remove(RECENT_SOUNDS.size() - 1);
+        // Historial de sonidos escuchados recientemente (evitamos duplicados sin reordenar constantemente)
+        if (!RECENT_SOUNDS.contains(soundId)) {
+            RECENT_SOUNDS.add(0, soundId);
+            if (RECENT_SOUNDS.size() > 50) {
+                RECENT_SOUNDS.remove(RECENT_SOUNDS.size() - 1);
+            }
         }
 
         // Comprobamos la distancia de cada bloque antiruido activo

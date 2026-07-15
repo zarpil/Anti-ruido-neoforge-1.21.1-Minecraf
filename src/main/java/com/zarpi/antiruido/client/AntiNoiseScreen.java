@@ -223,7 +223,7 @@ public class AntiNoiseScreen extends AbstractContainerScreen<AntiNoiseMenu> {
         // Clic en Columna 2 (Sonidos Recientes) - Añade a la lista de silenciados
         if (mouseX >= x + 145 && mouseX < x + 275 && mouseY >= y + 36 && mouseY < y + 196) {
             int clickedRow = (int) ((mouseY - (y + 36)) / ROW_H);
-            List<String> recents = SoundInterceptor.getRecentSounds();
+            List<String> recents = getFilteredRecentSounds();
             if (clickedRow >= 0 && clickedRow < Math.min(recents.size(), ITEMS_PER_PAGE)) {
                 String soundId = recents.get(clickedRow);
                 if (!localSounds.contains(soundId)) {
@@ -327,13 +327,13 @@ public class AntiNoiseScreen extends AbstractContainerScreen<AntiNoiseMenu> {
         }
 
         // Renders de los nombres de sonidos de la Columna 2
-        List<String> recents = SoundInterceptor.getRecentSounds();
+        List<String> recents = getFilteredRecentSounds();
         for (int i = 0; i < Math.min(recents.size(), ITEMS_PER_PAGE); i++) {
             String sound = recents.get(i);
             String display = formatSoundName(sound);
             
             int yPos = y + 36 + i * ROW_H;
-            int color = localSounds.contains(sound) ? 0xFF7F7F7F : 0xFFE0E0E0;
+            int color = 0xFFE0E0E0;
             g.drawString(this.font, display, x + 149, yPos + 6, color, false);
             
             if (mouseX >= x + 145 && mouseX <= x + 275 && mouseY >= yPos && mouseY < yPos + ROW_H) {
@@ -405,6 +405,18 @@ public class AntiNoiseScreen extends AbstractContainerScreen<AntiNoiseMenu> {
             }
 
             filtered.add(sound);
+        }
+        return filtered;
+    }
+
+    // Filtra la lista de sonidos recientes para excluir los que ya están silenciados
+    private List<String> getFilteredRecentSounds() {
+        List<String> rawRecents = SoundInterceptor.getRecentSounds();
+        List<String> filtered = new ArrayList<>();
+        for (String sound : rawRecents) {
+            if (!localSounds.contains(sound)) {
+                filtered.add(sound);
+            }
         }
         return filtered;
     }
